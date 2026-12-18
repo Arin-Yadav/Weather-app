@@ -4,7 +4,8 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background: #07111f;
+  background: #f1f5f9;
+  color: #0f172a;
   font-family:
     Inter,
     ui-sans-serif,
@@ -18,22 +19,26 @@ body {
 
 .app-shell {
   background:
-    radial-gradient(ellipse at 14% 0%, rgb(14 116 144 / 18%), transparent 38%),
-    radial-gradient(ellipse at 90% 12%, rgb(79 70 229 / 16%), transparent 34%),
-    linear-gradient(160deg, #07111f 0%, #0b1628 52%, #10172b 100%);
+    radial-gradient(ellipse at 12% 0%, rgb(37 99 235 / 10%), transparent 38%),
+    radial-gradient(ellipse at 92% 8%, rgb(245 158 11 / 8%), transparent 30%),
+    #f1f5f9;
 }
 
 .glass-panel {
-  border: 1px solid rgb(255 255 255 / 9%);
-  background: rgb(15 25 43 / 78%);
+  border: 1px solid rgb(37 99 235 / 10%);
+  background: rgb(255 255 255 / 96%);
   box-shadow:
-    0 32px 80px rgb(0 0 0 / 32%),
-    inset 0 1px 0 rgb(255 255 255 / 4%);
+    0 24px 60px rgb(15 23 42 / 10%),
+    inset 0 1px 0 rgb(255 255 255 / 80%);
   backdrop-filter: blur(24px);
 }
 
 .scrollbar-hide {
   scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
 }
 
 /* Custom scrollbar */
@@ -44,7 +49,7 @@ body {
   background: transparent;
 }
 .metrics-scroll::-webkit-scrollbar-thumb {
-  background: linear-gradient(to right, #126af8, #0003cd);
+  background: #2563eb;
   border-radius: 9999px;
   scroll-behavior: smooth;
 }
@@ -77,6 +82,11 @@ body {
 
 .animate-slideUp {
   animation: slideUp 0.7s ease-out forwards;
+}
+
+button,
+input {
+  -webkit-tap-highlight-color: transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,6 +1,6 @@
 import axios from "axios";
 import { images } from "../assets/images";
-import { LoaderCircle, Search } from "lucide-react";
+import { LoaderCircle, MapPin, Search } from "lucide-react";
 import { useState } from "react";
 
 const SearchBox = ({ inputSearch, setInputSearch, setWeatherData }) => {
@@ -109,13 +109,14 @@ const SearchBox = ({ inputSearch, setInputSearch, setWeatherData }) => {
 
   return (
     <div className="flex flex-col w-full">
-      <div className="mx-auto flex w-full max-w-xl items-center gap-3 rounded-2xl border border-white/10 bg-slate-950/40 p-2 pl-4 shadow-lg shadow-slate-950/20 transition focus-within:border-sky-300/40 focus-within:ring-4 focus-within:ring-sky-300/10">
+      <div className="mx-auto flex w-full items-center gap-2 rounded-2xl border border-[#CBD5E1] bg-white p-1.5 pl-3 shadow-[0_12px_30px_rgba(15,23,42,0.07)] transition focus-within:border-[#2563EB] sm:gap-3 sm:p-2 sm:pl-4">
+        <MapPin aria-hidden="true" className="hidden h-5 w-5 shrink-0 text-[#2563EB] min-[380px]:block" />
         <input
           type="text"
           placeholder="Search a city..."
           aria-label="City name"
           onKeyDown={handleKeyDown}
-          className="min-w-0 flex-1 bg-transparent py-2 text-sm text-white placeholder:text-slate-500 focus:outline-none sm:text-base"
+          className="min-w-0 flex-1 bg-transparent py-2 text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none sm:text-base"
           value={inputSearch}
           onChange={handleSearch}
         />
@@ -124,13 +125,13 @@ const SearchBox = ({ inputSearch, setInputSearch, setWeatherData }) => {
           onClick={search}
           disabled={isLoading}
           aria-label={isLoading ? "Searching weather" : "Search weather"}
-          className="flex shrink-0 items-center justify-center gap-2 rounded-xl bg-sky-300 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-sky-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-100 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 cursor-pointer disabled:cursor-wait disabled:opacity-70">
+          className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#2563EB] text-sm font-semibold text-white transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2 focus-visible:ring-offset-white cursor-pointer disabled:cursor-wait disabled:opacity-70 sm:size-auto sm:px-4 sm:py-2.5">
           {isLoading ? (
             <LoaderCircle aria-hidden="true" className="h-4 w-4 animate-spin" />
           ) : (
             <Search aria-hidden="true" className="h-4 w-4" />
           )}
-          <span>{isLoading ? "Searching" : "Search"}</span>
+          <span className="hidden sm:inline pl-1">{isLoading ? "Searching" : "Search"}</span>
         </button>
       </div>
 
